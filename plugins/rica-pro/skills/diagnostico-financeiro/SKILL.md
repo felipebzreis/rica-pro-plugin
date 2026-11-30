@@ -1,6 +1,6 @@
 ---
 name: diagnostico-financeiro
-description: Monta o diagnóstico financeiro de um cliente da Rica Pro a partir da estrutura, do fluxo de caixa, das categorias, do patrimônio, dos investimentos, das projeções e da previdência cadastrada. Use quando o planejador pedir diagnóstico, raio-x, análise de gastos, patrimônio ou proteção de renda de um cliente.
+description: Monta o diagnóstico financeiro de um cliente da Rica Pro a partir da estrutura, do fluxo de caixa, das categorias, do patrimônio, dos eventos (investimentos e bens), das projeções e da previdência cadastrada. Use quando o planejador pedir diagnóstico, raio-x, análise de gastos, patrimônio ou proteção de renda de um cliente.
 ---
 
 # Diagnóstico financeiro de um cliente
@@ -22,7 +22,7 @@ Confirme o cliente com `listar_clientes`. Depois:
 ## 3. Patrimônio
 
 - `analisar_patrimonio_cliente`: patrimônio consolidado;
-- `listar_investimentos_cliente`: posições, inclusive as importadas da B3;
+- `listar_investimentos_cliente`: eventos do cliente, ou seja, tudo o que entra no patrimônio da curva com valor, vigência e manutenções (investimento, bem ou acontecimento, como imóvel, veículo, herança ou venda prevista), inclusive as posições importadas da B3 e do Open Finance. O nome da ferramenta continua o mesmo; a lista vem em `eventos`;
 - `listar_projecoes_cliente`: projeções já cadastradas.
 
 ## 4. Previdência e proteção

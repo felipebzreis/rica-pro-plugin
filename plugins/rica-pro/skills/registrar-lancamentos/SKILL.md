@@ -33,7 +33,7 @@ Se a resposta for "O lançamento mudou durante a operação…", leia de novo e 
 
 ## Remover
 
-Mostre qual lançamento sai e peça confirmação. Só então chame `remover_lancamento_cliente` com `confirmar: true`. Numa série, sai só a ocorrência indicada.
+Mostre qual lançamento sai e peça confirmação. Só então chame `remover_lancamento_cliente` com `confirmar: true`. Os demais lançamentos da série são mantidos.
 
 ## Conferir
 

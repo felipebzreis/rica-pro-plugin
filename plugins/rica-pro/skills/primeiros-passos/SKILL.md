@@ -41,6 +41,6 @@ Depois do login, chame `listar_clientes` de novo.
 | "A tool … exige confirmar=true." | A ação pede confirmação. Mostre o que será feito e espere o ok. |
 | "Erro interno ao executar Rica Pro MCP. Referencia: …" | Falha na Rica. Tente de novo uma vez; se repetir, passe a referência ao suporte da Rica pelo WhatsApp (https://wa.me/5521936194570). |
 
-O que ainda não está na Rica Pro por aqui: criar ou editar pessoas, projetos, contas, cartões e investimentos, gerar links de Open Finance e B3, enviar mensagens e WhatsApp e criar cobranças. Nesses casos, diga onde fazer na Rica Pro em vez de tentar outra ferramenta.
+O que ainda não está na Rica Pro por aqui: criar ou editar pessoas, projetos, contas, cartões e eventos (investimentos e bens), gerar links de Open Finance e B3, enviar mensagens e WhatsApp e criar cobranças. Nesses casos, diga onde fazer na Rica Pro em vez de tentar outra ferramenta.
 
 Documentação completa: https://base.pro.rica.com.br/mcp-rica-pro
