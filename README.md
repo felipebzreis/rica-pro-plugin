@@ -38,7 +38,7 @@ O plugin usa o app **Rica Pro** aprovado no diretório do ChatGPT. Na instalaç�
 | --- | --- |
 | `plugins/rica-pro/skills/` | Skills compartilhadas pelas duas plataformas |
 | `plugins/rica-pro/.claude-plugin/plugin.json` e `.mcp.json` | Manifesto e conector do Claude |
-| `plugins/rica-pro/.codex-plugin/plugin.json` | Manifesto do Codex (usa o mesmo `.mcp.json`) |
+| `codex/.codex-plugin/plugin.json` | Manifesto do Codex. O espelho recebe o MCP e as skills via `scripts/preparar-codex.sh` |
 | `openai/plugin.json` e `openai/mcp.json` | Manifesto portátil da OpenAI, usado só no ZIP do diretório do ChatGPT |
 | `.claude-plugin/marketplace.json` | Marketplace do Claude Code |
 | `.agents/plugins/marketplace.json` | Marketplace do Codex |

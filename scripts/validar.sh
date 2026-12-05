@@ -7,6 +7,7 @@ plugin="$raiz/plugins/rica-pro"
 python3 - "$raiz" "$plugin" <<'PY'
 import json, pathlib, re, sys
 raiz, plugin = map(pathlib.Path, sys.argv[1:])
+codex_dir = raiz / "codex"
 erros = []
 def ler(p):
     try:
@@ -15,7 +16,7 @@ def ler(p):
         erros.append(f"{p.relative_to(raiz)}: JSON inválido ({e})"); return {}
 
 claude = ler(plugin / ".claude-plugin/plugin.json")
-codex = ler(plugin / ".codex-plugin/plugin.json")
+codex = ler(codex_dir / ".codex-plugin/plugin.json")
 openai = ler(raiz / "openai/plugin.json")
 mcp_claude = ler(plugin / ".mcp.json")
 mcp_openai = ler(raiz / "openai/mcp.json")
@@ -28,7 +29,7 @@ for proibido in ("plugin.json", "mcp.json"):
 if codex.get("mcpServers") != "./.mcp.json":
     erros.append(".codex-plugin/plugin.json precisa de mcpServers = ./.mcp.json")
 # O app aprovado no diretório da OpenAI faz o Codex abrir o login sozinho.
-app = ler(plugin / ".app.json")
+app = ler(codex_dir / ".app.json")
 app_id = app.get("apps", {}).get("rica-pro", {}).get("id", "")
 if not app_id.startswith("asdk_app_"):
     erros.append(".app.json sem o id do app aprovado (asdk_app_...)")
@@ -37,7 +38,10 @@ if codex.get("apps") != "./.app.json":
 if openai.get("extensions", {}).get("com.openai", {}).get("apps") != "./.app.json":
     erros.append("openai/plugin.json precisa de extensions.com.openai.apps = ./.app.json")
 ler(raiz / ".claude-plugin/marketplace.json")
-ler(raiz / ".agents/plugins/marketplace.json")
+marketplace_codex = ler(raiz / ".agents/plugins/marketplace.json")
+entradas = marketplace_codex.get("plugins", [])
+if len(entradas) != 1 or (raiz / entradas[0].get("source", {}).get("path", "")).resolve() != codex_dir:
+    erros.append("marketplace do Codex precisa apontar para ./codex")
 
 for campo in ("name", "version", "license", "homepage", "repository"):
     if not (claude.get(campo) == openai.get(campo) == codex.get(campo)):
@@ -55,8 +59,11 @@ for campo in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL
     if not str(iface.get(campo, "")).startswith("https://"):
         erros.append(f"interface.{campo} ausente ou fora de https")
 for campo in ("composerIcon", "logo"):
-    if not (plugin / iface.get(campo, "x")).is_file():
-        erros.append(f"interface.{campo} aponta para arquivo inexistente")
+    if not (codex_dir / iface.get(campo, "x")).is_file():
+        erros.append(f"interface.{campo} da OpenAI aponta para arquivo inexistente")
+    icone_codex = codex.get("interface", {}).get(campo, "")
+    if not (codex_dir / icone_codex).is_file():
+        erros.append(f"interface.{campo} do Codex aponta para arquivo inexistente")
 onb = openai.get("extensions", {}).get("com.openai", {}).get("onboardingSkill", "x")
 if not (plugin / onb).is_file():
     erros.append("onboardingSkill aponta para arquivo inexistente")
@@ -82,10 +89,14 @@ if len(sem_codigo.split()) < 40:
     erros.append("README do plugin com menos de 40 palavras")
 if not (plugin / "LICENSE").is_file():
     erros.append("LICENSE ausente no plugin")
+midia = {".avif", ".bmp", ".gif", ".heic", ".ico", ".jpeg", ".jpg", ".png", ".svg", ".tif", ".tiff", ".webp",
+         ".eot", ".otf", ".ttc", ".ttf", ".woff", ".woff2"}
 for p in plugin.rglob("*"):
+    if p.is_file() and p.suffix.lower() in midia:
+        erros.append(f"imagem ou fonte dentro do pacote do Claude: {p.relative_to(raiz)}")
     if p.name in (".DS_Store", "Thumbs.db", "desktop.ini") or p.name.startswith("._"):
         erros.append(f"arquivo de sistema: {p.relative_to(raiz)}")
-    if p.is_file() and p.suffix not in (".png", ".svg") and p.stat().st_size > 256 * 1024:
+    if p.is_file() and p.stat().st_size > 256 * 1024:
         erros.append(f"arquivo acima de 256 KiB: {p.relative_to(raiz)}")
 
 if erros:
