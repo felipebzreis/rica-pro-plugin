@@ -1,7 +1,7 @@
 {
   "name": "rica-pro",
   "displayName": "Rica Pro",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Atenda a carteira da Rica Pro pelo Claude: clientes, lançamentos, objetivos, metas, categorias e caixas, com login na Rica.",
   "author": {
     "name": "Social Rica",
@@ -9,7 +9,7 @@
   },
   "homepage": "https://base.pro.rica.com.br/mcp-rica-pro",
   "privacyPolicyUrl": "https://socialrica.com.br/politicadeprivacidade",
-  "repository": "https://github.com/felipebzreis/rica-pro-plugin",
+  "repository": "https://github.com/socialrica/rica-pro-plugin",
   "license": "MIT",
   "keywords": [
     "rica",

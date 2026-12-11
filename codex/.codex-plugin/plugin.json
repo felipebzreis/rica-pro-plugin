@@ -1,6 +1,6 @@
 {
   "name": "rica-pro",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Atenda a carteira da Rica Pro pelo ChatGPT e pelo Codex: clientes, lançamentos, objetivos, metas, categorias e caixas, com login na Rica.",
   "author": {
     "name": "Social Rica",
@@ -8,7 +8,7 @@
     "url": "https://rica.com.br"
   },
   "homepage": "https://base.pro.rica.com.br/mcp-rica-pro",
-  "repository": "https://github.com/felipebzreis/rica-pro-plugin",
+  "repository": "https://github.com/socialrica/rica-pro-plugin",
   "license": "MIT",
   "keywords": [
     "rica",

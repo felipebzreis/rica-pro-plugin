@@ -7,7 +7,7 @@ O [README do pacote](plugins/rica-pro) descreve o acesso aos dados e traz exempl
 ## Instalar no Claude Code
 
 ```text
-/plugin marketplace add https://github.com/felipebzreis/rica-pro-plugin.git
+/plugin marketplace add https://github.com/socialrica/rica-pro-plugin.git
 ```
 
 Depois, num segundo comando:
@@ -21,7 +21,7 @@ Na primeira consulta, o Claude Code abre o login da Rica no navegador.
 ## Instalar no Codex
 
 ```bash
-codex plugin marketplace add https://github.com/felipebzreis/rica-pro-plugin.git
+codex plugin marketplace add https://github.com/socialrica/rica-pro-plugin.git
 ```
 
 Depois, instale o plugin:

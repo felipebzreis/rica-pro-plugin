@@ -44,9 +44,14 @@ entradas = marketplace_codex.get("plugins", [])
 if len(entradas) != 1 or (raiz / entradas[0].get("source", {}).get("path", "")).resolve() != codex_dir:
     erros.append("marketplace do Codex precisa apontar para ./codex")
 
-for campo in ("name", "version", "license", "homepage", "repository"):
+for campo in ("name", "license", "homepage"):
     if not (claude.get(campo) == openai.get(campo) == codex.get(campo)):
         erros.append(f"'{campo}' diferente entre os manifestos do Claude, do Codex e da OpenAI")
+
+# A OpenAI recebe um ZIP próprio e pode estar em outra versão do repositório.
+for campo in ("version", "repository"):
+    if not claude.get(campo) or claude.get(campo) != codex.get(campo):
+        erros.append(f"'{campo}' ausente ou diferente entre os manifestos do Claude e do Codex")
 
 url_c = mcp_claude.get("mcpServers", {}).get("rica-pro", {}).get("url")
 url_o = mcp_openai.get("mcpServers", {}).get("rica-pro", {}).get("url")
