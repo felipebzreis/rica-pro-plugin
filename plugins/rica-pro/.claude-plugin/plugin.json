@@ -1,11 +1,10 @@
 {
   "name": "rica-pro",
   "displayName": "Rica Pro",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Atenda a carteira da Rica Pro pelo Claude: clientes, lançamentos, objetivos, metas, categorias e caixas, com login na Rica.",
   "author": {
     "name": "Social Rica",
-    "email": "contato@socialrica.com.br",
     "url": "https://rica.com.br"
   },
   "homepage": "https://base.pro.rica.com.br/mcp-rica-pro",

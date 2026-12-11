@@ -7,10 +7,12 @@ description: Organiza categorias, conceitos e caixas de um cliente da Rica Pro e
 
 A taxonomia vive em dois lugares. Pergunte em qual mexer quando o pedido não disser:
 
-| Onde | Consultar | Alterar |
-| --- | --- | --- |
-| Cliente | `listar_categorias_cliente`, `listar_conceitos_categoria_cliente`, `listar_caixas_cliente`, `obter_uso_taxonomia_cliente` | `criar_/atualizar_/remover_` + `categoria_cliente`, `conceito_categoria_cliente`, `caixa_cliente` |
-| Catálogo da consultoria | `listar_catalogo_categorias_planejador`, `listar_conceitos_categoria_catalogo_planejador`, `listar_catalogo_caixas_planejador`, `listar_catalogo_templates_planejador` | `criar_/atualizar_/remover_` + `categoria_catalogo_planejador`, `conceito_categoria_catalogo_planejador`, `caixa_catalogo_planejador`, `template_catalogo_planejador` |
+| Onde | Consultar |
+| --- | --- |
+| Cliente | `listar_categorias_cliente`, `listar_conceitos_categoria_cliente`, `listar_caixas_cliente`, `obter_uso_taxonomia_cliente` |
+| Catálogo da consultoria | `listar_catalogo_categorias_planejador`, `listar_conceitos_categoria_catalogo_planejador`, `listar_catalogo_caixas_planejador`, `listar_catalogo_templates_planejador` |
+
+Para alterar, selecione no conector a ferramenta de criação, atualização ou remoção correspondente ao tipo de item e ao local confirmado. Cada ferramenta de cliente termina em `_cliente`. Cada ferramenta que altera o catálogo termina em `_catalogo_planejador`.
 
 ## Limites
 

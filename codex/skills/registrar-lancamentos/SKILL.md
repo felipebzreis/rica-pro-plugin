@@ -13,7 +13,7 @@ Precisa da permissão de alteração (`clientes:write`).
 2. Encontre a conta com `listar_contas_cliente` (ou `listar_cartoes_cliente`). A conta define a pessoa e o projeto.
 3. Confira a categoria com `listar_categorias_cliente`. Ela precisa existir na estrutura do cliente.
 4. Mostre ao planejador: cliente, conta, pessoa, projeto, nome, valor, tipo, data e categoria. Espere o ok.
-5. `criar_lancamento_cliente` com `dados.contaId`, `nome`, `valor` (número) e `tipo`. Use `dataCompra` para a data.
+5. Chame `criar_lancamento_cliente` com `contaId`, `nome`, `valor` (número), `tipo` e `dataCompra` dentro de `dados`.
 
 Séries:
 

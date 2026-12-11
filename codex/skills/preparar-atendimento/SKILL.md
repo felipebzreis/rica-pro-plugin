@@ -15,13 +15,13 @@ description: Prepara a pauta de uma reunião com um cliente da Rica Pro, busca d
    - `listar_objetivos_cliente`: objetivos financeiros e comportamentais em andamento;
    - `analisar_patrimonio_cliente`: patrimônio por instituição;
    - `listar_openfinance_cliente` e `listar_b3_cliente`: conexões desatualizadas, que a família precisa renovar antes da reunião.
-4. Monte a pauta em três blocos: **fatos** (com os números da Rica), **interpretações** e **perguntas para a família**. Cite valores como "Essenciais: R$ 8.940,00 de R$ 9.800,00".
+4. Monte a pauta em três blocos: **fatos** (com os números da Rica), **interpretações** e **perguntas para a família**. Para cada caixa relevante, compare o gasto com o valor da meta e formate os valores em reais no padrão brasileiro.
 
 Em `analisar_distribuicao_cliente`, `valorMovimentado` é volume bruto: não use como consumo nem como progresso de meta.
 
 ## Durante a reunião
 
-- Responda pedidos curtos com uma consulta só. Para lançamentos, use `listar_lancamentos_cliente` com `dataInicio` e `dataFim` e `formato=compacto` quando o período for longo.
+- Responda pedidos curtos com uma consulta só. Em `listar_lancamentos_cliente`, informe `dataInicio` e `dataFim`. Para períodos longos, use o valor `compacto` no campo `formato`.
 - Se a família decidir um ajuste, anote. Para gravar na hora, siga a skill `registrar-lancamentos` ou `objetivos-e-metas`, mostrando os dados antes.
 
 ## Depois da reunião

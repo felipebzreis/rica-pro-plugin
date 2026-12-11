@@ -17,7 +17,7 @@ Confirme o cliente com `listar_clientes`. Depois:
 - `analisar_fluxo_caixa_cliente`: entradas e saídas mês a mês;
 - `analisar_categorizacao_cliente`: onde o dinheiro vai, por categoria;
 - `analisar_distribuicao_cliente`: saldo líquido por caixa. Entrada, investimento e provisão somam; saída desconta; circular e excluído ficam fora.
-- Para abrir uma categoria ou um mês, `listar_lancamentos_cliente` com `dataInicio`, `dataFim` e `formato=compacto`. A resposta traz `totalEncontrado` e `quantidadePorMes`; pagine com `proximoDeslocamento` em vez de carregar tudo.
+- Para detalhar uma categoria ou um mês, chame `listar_lancamentos_cliente` com `dataInicio`, `dataFim` e o valor `compacto` no campo `formato`. Use `totalEncontrado` e `quantidadePorMes` para resumir o resultado. Consulte as páginas seguintes com `proximoDeslocamento` quando precisar de mais registros.
 
 ## 3. Patrimônio
 
@@ -27,7 +27,7 @@ Confirme o cliente com `listar_clientes`. Depois:
 
 ## 4. Previdência e proteção
 
-`listar_previdencia_social_cliente` diz quais análises previdenciárias estão cadastradas (matriz, CNIS, restituição, pró-labore). Para proteção de renda, use `analisar_patrimonio_cliente` junto com essa lista. Os cálculos completos ficam no Estúdio: indique a análise e onde abrir, sem refazer contas previdenciárias por conta própria.
+`listar_previdencia_social_cliente` diz quais análises previdenciárias estão cadastradas (matriz, CNIS, restituição, pró-labore). Para proteção de renda, use `analisar_patrimonio_cliente` junto com essa lista. Informe qual análise está disponível e onde encontrá-la no Estúdio. Use os cálculos já cadastrados na Rica.
 
 ## Entrega
 

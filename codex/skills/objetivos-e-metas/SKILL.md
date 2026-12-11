@@ -19,7 +19,7 @@ A Rica segue a cadeia **objetivo → realização (resultado e processo) → met
 1. Confirme o cliente e as pessoas (`listar_pessoas_cliente`). Para meta financeira, confirme as caixas (`listar_caixas_cliente`).
 2. Proponha a cadeia inteira e mostre cada etapa antes de gravar:
    - `criar_objetivo_cliente`: nome e pessoas. `financeiro` é definido aqui e não muda depois;
-   - `criar_realizacao_cliente`: o resultado (ex.: juntar R$ 60.000,00) e o processo (ex.: guardar R$ 1.000,00 por mês);
+   - `criar_realizacao_cliente`: o resultado (por exemplo, juntar sessenta mil reais) e o processo (guardar mil reais por mês);
    - `criar_meta_cliente`: financeira precisa de processo, nome, valor e caixas; comportamental, de processo, nome e vezes por ciclo.
 3. Frequências: diária, semanal, quinzenal, mensal, bimestral, trimestral, semestral, anual e uma vez.
 
