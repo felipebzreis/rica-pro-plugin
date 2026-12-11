@@ -1,41 +1,24 @@
 ---
 name: objetivos-e-metas
-description: Monta e mantém objetivos, realizações e metas de um cliente da Rica Pro, financeiros ou de hábito, e acompanha o andamento. Use quando o planejador falar em objetivo, sonho, reserva, meta mensal, hábito da família ou acompanhamento de metas de um cliente.
+description: Ajuda o planejador a consultar, criar e ajustar objetivos, realizações e metas financeiras ou de hábito de um cliente da Rica Pro. Use também para acompanhar o ciclo atual ou remover um item após confirmação.
 ---
 
 # Objetivos, realizações e metas
 
-A Rica segue a cadeia **objetivo → realização (resultado e processo) → meta**.
+Confirme primeiro o cliente na carteira do planejador. Consulte os objetivos, as realizações, as metas e os ciclos gravados que a pergunta pedir. Para metas financeiras, informe valores e caixas. Para hábitos, informe vezes por ciclo, nota e marcações disponíveis. O andamento atual dos hábitos vem na consulta de metas.
 
-## Consultar
+## Criar ou ajustar
 
-- `listar_objetivos_cliente`: cada objetivo traz `financeiro: true` (valores, caixas, ciclos) ou `false` (comportamental: hábito, saúde, estudo; nota de 0 a 5 e marcações);
-- `listar_realizacoes_cliente`: resultados e processos;
-- `listar_metas_cliente`: metas e o andamento do ciclo atual;
-- `listar_ciclos_cliente`: ciclos gravados das metas financeiras.
+Confirme as pessoas envolvidas e, para uma meta financeira, as caixas usadas no cálculo. Mostre a proposta completa antes de gravar.
 
-## Criar
+- Defina o objetivo, seu nome e suas pessoas. A escolha entre financeiro e comportamental é feita na criação.
+- Defina a realização com o resultado pretendido e o processo que se repete.
+- Cadastre a meta no processo correspondente. Use nome, valor e caixas para uma meta financeira. Use nome e vezes por ciclo para um hábito.
 
-1. Confirme o cliente e as pessoas (`listar_pessoas_cliente`). Para meta financeira, confirme as caixas (`listar_caixas_cliente`).
-2. Proponha a cadeia inteira e mostre cada etapa antes de gravar:
-   - `criar_objetivo_cliente`: nome e pessoas. `financeiro` é definido aqui e não muda depois;
-   - `criar_realizacao_cliente`: o resultado (por exemplo, juntar sessenta mil reais) e o processo (guardar mil reais por mês);
-   - `criar_meta_cliente`: financeira precisa de processo, nome, valor e caixas; comportamental, de processo, nome e vezes por ciclo.
-3. Frequências: diária, semanal, quinzenal, mensal, bimestral, trimestral, semestral, anual e uma vez.
-
-Editar uma meta financeira refaz os ciclos. Avise antes.
-
-A Rica Pro não marca hábito como feito: quem marca é a pessoa, no app ou na conversa com a Rica.
+Combine a frequência com o planejador. As opções são diária, semanal, quinzenal, mensal, bimestral, trimestral, semestral, anual ou uma vez. Avise que editar uma meta financeira refaz os ciclos. A pessoa registra as próprias marcações de hábito pelo app ou pela conversa com a Rica.
 
 ## Remover
 
-Diga o que sai junto e espere o ok antes de enviar `confirmar: true`:
+Antes de remover, mostre o cliente, o item e o que sai junto. Um objetivo leva suas realizações e metas e, quando comportamental, suas marcações. Uma realização leva as metas do processo. Uma meta financeira leva seus ciclos e avisos. Uma meta comportamental leva suas marcações. Faça a remoção somente após o consentimento explícito e use a confirmação pedida pelo conector.
 
-| Remoção | Sai junto |
-| --- | --- |
-| Objetivo | realizações e metas ligadas; no comportamental, as marcações |
-| Realização | as metas do processo dela |
-| Meta financeira | ciclos e avisos |
-| Meta comportamental | as marcações |
-
-Erros de validação voltam com `codigo` e `mensagem`. Corrija o campo indicado e tente de novo.
+Em caso de erro de validação, mostre a mensagem da Rica, confira o item ou o campo indicado e só então repita a operação.

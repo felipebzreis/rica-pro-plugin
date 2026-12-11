@@ -1,34 +1,24 @@
 ---
 name: diagnostico-financeiro
-description: Monta o diagnóstico financeiro de um cliente da Rica Pro a partir da estrutura, do fluxo de caixa, das categorias, do patrimônio, dos eventos (investimentos e bens), das projeções e da previdência cadastrada. Use quando o planejador pedir diagnóstico, raio-x, análise de gastos, patrimônio ou proteção de renda de um cliente.
+description: Ajuda o planejador a montar o diagnóstico financeiro de um cliente da Rica Pro. Use para analisar fluxo de caixa, gastos, patrimônio, projeções e proteção de renda com dados cadastrados.
 ---
 
-# Diagnóstico financeiro de um cliente
+# Diagnóstico financeiro do cliente
 
-## 1. Estrutura
+Confirme o cliente na lista da carteira antes de consultar a estrutura. Use o resumo da sessão e as listas de pessoas, projetos, contas e cartões para entender a quem pertencem os dados.
 
-Confirme o cliente com `listar_clientes`. Depois:
+## Fluxo e gastos
 
-- `obter_sessao_cliente`: resumo da estrutura;
-- `listar_pessoas_cliente`, `listar_projetos_cliente`, `listar_contas_cliente` e `listar_cartoes_cliente`: quem é quem e onde o dinheiro passa.
+Consulte as análises de fluxo de caixa, categorização e distribuição. Mostre entradas e saídas por mês, principais categorias e saldo líquido por caixa. Separe o saldo do volume bruto movimentado. Entradas, investimentos e provisões somam ao saldo. Saídas descontam. Itens circulares e excluídos ficam fora.
 
-## 2. Fluxo e gastos
+Detalhe categorias ou meses pela lista de lançamentos do cliente. Indique o intervalo de datas e use a opção compacta para períodos longos. Confira o total e a quantidade por mês e consulte as páginas seguintes apenas quando precisar de mais registros.
 
-- `analisar_fluxo_caixa_cliente`: entradas e saídas mês a mês;
-- `analisar_categorizacao_cliente`: onde o dinheiro vai, por categoria;
-- `analisar_distribuicao_cliente`: saldo líquido por caixa. Entrada, investimento e provisão somam; saída desconta; circular e excluído ficam fora.
-- Para detalhar uma categoria ou um mês, chame `listar_lancamentos_cliente` com `dataInicio`, `dataFim` e o valor `compacto` no campo `formato`. Use `totalEncontrado` e `quantidadePorMes` para resumir o resultado. Consulte as páginas seguintes com `proximoDeslocamento` quando precisar de mais registros.
+## Patrimônio e proteção de renda
 
-## 3. Patrimônio
+Consulte o patrimônio consolidado, a lista de eventos e o perfil do cliente com suas projeções. Diferencie bens, dívidas, investimentos, acontecimentos previstos e posições importadas do Open Finance ou da B3.
 
-- `analisar_patrimonio_cliente`: patrimônio consolidado;
-- `listar_investimentos_cliente`: eventos do cliente, ou seja, tudo o que entra no patrimônio da curva com valor, vigência e manutenções (investimento, bem ou acontecimento, como imóvel, veículo, herança ou venda prevista), inclusive as posições importadas da B3 e do Open Finance. O nome da ferramenta continua o mesmo; a lista vem em `eventos`;
-- `listar_projecoes_cliente`: projeções já cadastradas.
-
-## 4. Previdência e proteção
-
-`listar_previdencia_social_cliente` diz quais análises previdenciárias estão cadastradas (matriz, CNIS, restituição, pró-labore). Para proteção de renda, use `analisar_patrimonio_cliente` junto com essa lista. Informe qual análise está disponível e onde encontrá-la no Estúdio. Use os cálculos já cadastrados na Rica.
+Consulte as análises de previdência já cadastradas e indique onde o planejador pode encontrá-las no Estúdio. Use esses resultados para descrever a proteção de renda disponível.
 
 ## Entrega
 
-Organize em: situação atual (dados), pontos de atenção (interpretação, sempre ligada a um dado), perguntas para o cliente e próximos passos para o planejador. Recomendação de produto e decisão previdenciária ficam com o planejador.
+Separe dados da Rica, pontos de atenção e perguntas para o cliente. Cite a origem dos números e informe quais dados faltaram. O planejador faz as recomendações de produtos e toma as decisões previdenciárias.

@@ -1,40 +1,26 @@
 ---
 name: registrar-lancamentos
-description: Cria, corrige e remove lançamentos de um cliente da Rica Pro, incluindo parcelados e recorrentes, sempre mostrando os dados antes de gravar. Use quando o planejador pedir para lançar, corrigir valor ou categoria, parcelar, criar recorrência ou apagar um lançamento de um cliente.
+description: Cria, corrige e remove lançamentos manuais de um cliente da Rica Pro a pedido do planejador, inclusive parcelados e recorrentes. Use quando ele quiser registrar uma transação ou ajustar um lançamento após conferir os dados.
 ---
 
 # Registrar lançamentos
 
-Precisa da permissão de alteração (`clientes:write`).
+Confirme o cliente na carteira e confira a permissão de alteração. Ajude o planejador a registrar lançamentos informativos na estrutura escolhida.
 
 ## Criar
 
-1. Confirme o cliente com `listar_clientes`.
-2. Encontre a conta com `listar_contas_cliente` (ou `listar_cartoes_cliente`). A conta define a pessoa e o projeto.
-3. Confira a categoria com `listar_categorias_cliente`. Ela precisa existir na estrutura do cliente.
-4. Mostre ao planejador: cliente, conta, pessoa, projeto, nome, valor, tipo, data e categoria. Espere o ok.
-5. Chame `criar_lancamento_cliente` com `contaId`, `nome`, `valor` (número), `tipo` e `dataCompra` dentro de `dados`.
+Consulte as contas ou os cartões do cliente para identificar a conta e sua pessoa e projeto. Confira a categoria na estrutura.
 
-Séries:
+Mostre ao planejador o cliente, a conta, a pessoa, o projeto, o nome, o valor, o tipo, a data de compra e a categoria. Depois que ele aprovar os dados, escolha a ferramenta de criação. Informe a conta, o nome, o valor numérico, o tipo e a data de compra no grupo de dados do lançamento.
 
-- parcelado: de 2 a 48 parcelas;
-- recorrente: informe `dataFimRecorrencia`; sem ela, a Rica gera até um ano a partir do primeiro vencimento, no máximo 1.000 lançamentos;
-- escolha parcelamento **ou** recorrência, nunca os dois;
-- séries vão sem juros ou multa; ajuste encargos depois, no lançamento individual;
-- a configuração da série só existe na criação.
+Combine parcelamento ou recorrência na criação. Parcelamentos podem ter de duas a quarenta e oito parcelas. Para recorrência, informe a data final quando houver. Sem data final, a Rica gera lançamentos por até um ano a partir do primeiro vencimento, com limite de mil registros. A configuração da série é feita na criação. Se houver encargos, ajuste depois no lançamento individual.
 
 ## Corrigir
 
-1. Encontre o lançamento com `listar_lancamentos_cliente`, filtrando por período (`dataInicio`, `dataFim`).
-2. Mostre o lançamento atual e a mudança.
-3. `atualizar_lancamento_cliente` só com os campos que mudam e com a `versaoEsperada` que veio na leitura.
+Use o período para localizar o lançamento e mostre o valor ou campo atual e a mudança. Após a confirmação, informe somente os campos alterados e use a versão retornada na leitura para detectar alterações concorrentes. Se o lançamento mudou durante a operação, leia de novo antes de propor outra alteração. Se estiver em categorização ou tipagem, aguarde alguns minutos.
 
-Se a resposta for "O lançamento mudou durante a operação…", leia de novo e refaça. Se for "O lançamento está em categorização e tipagem…", espere alguns minutos.
+## Remover e conferir
 
-## Remover
+Mostre o lançamento e peça confirmação explícita para a remoção. Use a confirmação pedida pelo conector somente depois do consentimento. Os outros lançamentos da série são preservados.
 
-Mostre qual lançamento sai e peça confirmação. Só então chame `remover_lancamento_cliente` com `confirmar: true`. Os demais lançamentos da série são mantidos.
-
-## Conferir
-
-Os lançamentos aparecem em Estúdio → Lançamentos, com origem "Rica MCP" no histórico. Se o cliente tem agentes de Novo lançamento, eles reagem ao lançamento criado.
+Confira o resultado em Lançamentos no Estúdio. O histórico mostra a origem Rica MCP. Os agentes de novo lançamento que o cliente configurou podem reagir à criação.
